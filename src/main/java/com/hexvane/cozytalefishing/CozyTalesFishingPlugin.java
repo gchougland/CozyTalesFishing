@@ -72,11 +72,7 @@ public final class CozyTalesFishingPlugin extends JavaPlugin {
 
     @Override
     protected void start() {
-        var configPath = getDataDirectory().resolve("FishingModConfig.json");
-        if (!Files.exists(configPath)) {
-            fishingModConfig.save();
-            getLogger().atInfo().log("Created default FishingModConfig at %s", configPath);
-        }
+        fillConfigDefaults();
 
         FishBootstrap.cleanupLoadedWorlds();
         FishingModConfig.bind(fishingModConfig.get());
@@ -107,9 +103,19 @@ public final class CozyTalesFishingPlugin extends JavaPlugin {
         CoralRecipeGating.apply();
     }
 
+    /** Writes FishingModConfig.json when missing, or adds settings newer versions brought, keeping every value already set. */
+    private void fillConfigDefaults() {
+        var configPath = getDataDirectory().resolve("FishingModConfig.json");
+        boolean existed = Files.exists(configPath);
+        java.util.List<String> added = com.hexvane.cozytalefishing.fish.ConfigDefaults.fill(fishingModConfig, FishingModConfig.CODEC, configPath);
+        if (!existed) getLogger().atInfo().log("Created default FishingModConfig at %s", configPath);
+        else if (!added.isEmpty()) getLogger().atInfo().log("Added new settings to FishingModConfig.json with their defaults: %s", String.join(", ", added));
+    }
+
     /** Reloads {@code FishingModConfig.json} from disk and applies it without restarting. */
     public void reloadFishingModConfig() {
         fishingModConfig.load().join();
+        fillConfigDefaults();
         FishingModConfig.bind(fishingModConfig.get());
         CoralRecipeGating.apply();
         getLogger().atInfo().log("Reloaded FishingModConfig from %s", getDataDirectory().resolve("FishingModConfig.json"));

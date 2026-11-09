@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2] - 11/9/2026
+
+### Fixed
+
+- **Config updates** An existing `FishingModConfig.json` now gets any new settings added with their defaults at start and on reload. Values you set are kept.
+- **Lag spike from the leaderboard** Opening the journal leaderboard no longer freezes the world while it reads every offline player's save. Saves are now read in the background, once per player, and online players are read on their own world.
+
 ## [1.5.1] - 10/31/2026
 
 ### Added

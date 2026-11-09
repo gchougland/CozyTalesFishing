@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.hexvane"
-version = "1.5.1"
+version = "1.5.2"
 val javaVersion = 25
 
 repositories {
