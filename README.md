@@ -85,3 +85,7 @@ Candidates are 12–40 blocks from a player, require a water patch at least two 
 ### Boat hull clearance
 
 The boat uses mod-scoped variants of the game's boat model. The mounted hull is raised 27 model units at scale 2, with a 1.5 block mount anchor. The parked hull retains its two model unit clearance adjustment. The mounted floor now sits 0.1875 blocks higher relative to the rider than the earlier 16 unit hull with its 1.0 block anchor. This follows the raised-model approach found in Boats 2.0.2; no water blocks are removed. Riding, turning, parking, and dismounting need a client visual check because server builds cannot validate water rendering or rider alignment.
+
+## License
+
+Cozy Tales: Fishing is released under the [MIT License](LICENSE).

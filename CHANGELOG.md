@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Catch and aquarium events for modders** Other mods can listen for every catch, including trash, treasure and monsters, and for every fish or decoration a player puts into an aquarium. The README explains how. Thanks to Hazard4U.
+- **MIT License** Cozy Tales: Fishing is now released under the MIT License.
+
 ## [1.5.2] - 11/9/2026
 
 ### Fixed
