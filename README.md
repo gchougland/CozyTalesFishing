@@ -38,6 +38,24 @@ This mod works on its own. If you also run **Aetherhaven**, you get extra conten
 
 Aetherhaven is not required. Install it alongside Cozy Tales: Fishing only if you want that integration.
 
+## For mod developers
+
+Cozy Tales: Fishing fires two events on the server event bus. Listen to them from your plugin:
+
+```java
+getEventRegistry().registerGlobal(FishingCatchEvent.class, event -> {
+    // event.getPlayer(), event.getSpecies() (id, item id, rarity), event.getKind(), event.isNewSpecies()
+});
+getEventRegistry().registerGlobal(AquariumStockedEvent.class, event -> {
+    // event.getPlayer(), event.getItemId(), event.isDecoration()
+});
+```
+
+- `FishingCatchEvent`: every successful catch. `getKind()` tells a fish from trash, a treasure or a monster.
+- `AquariumStockedEvent`: a player put a fish or a decoration into an aquarium.
+
+Both live in `com.hexvane.cozytalefishing.event`. Declare `Hexvane:CozyTalesFishing` as a dependency, or as an optional one if your mod also runs without it.
+
 ## Optional: QuestLines Claims
 
 If you run **QuestLines Claims**, aquariums inside a claim follow the claim. The claim owner and players the claim trusts with containers can add to and take from them; everyone else is refused. Set `ClaimsIntegration` to `false` in `FishingModConfig.json` to turn this off.
