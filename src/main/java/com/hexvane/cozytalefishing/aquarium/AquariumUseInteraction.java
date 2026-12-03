@@ -1,6 +1,7 @@
 package com.hexvane.cozytalefishing.aquarium;
 
 import com.hexvane.cozytalefishing.compat.claims.Claims;
+import com.hexvane.cozytalefishing.event.AquariumStockedEvent;
 import com.hexvane.cozytalefishing.fish.AquariumSize;
 import com.hexvane.cozytalefishing.fish.FishItemStackFactory;
 import com.hexvane.cozytalefishing.fish.FishSpeciesAsset;
@@ -182,6 +183,9 @@ public final class AquariumUseInteraction extends SimpleBlockInteraction {
         );
 
         send(player, "server.cozytalefishing.aquarium.fish_added");
+        if (player != null) {
+            AquariumStockedEvent.dispatch(player, removed.getOutput().getItemId(), false);
+        }
         context.getState().state = InteractionState.Finished;
     }
 
@@ -234,6 +238,9 @@ public final class AquariumUseInteraction extends SimpleBlockInteraction {
         );
 
         send(player, "server.cozytalefishing.aquarium.decoration_added");
+        if (player != null) {
+            AquariumStockedEvent.dispatch(player, itemId, true);
+        }
         context.getState().state = InteractionState.Finished;
     }
 

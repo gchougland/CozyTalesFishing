@@ -5,6 +5,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
+import com.hexvane.cozytalefishing.event.FishingCatchEvent;
 import com.hexvane.cozytalefishing.journal.FishCatchCelebrationPage;
 import com.hexvane.cozytalefishing.integration.CozyTalesFishingIntegration;
 import com.hexvane.cozytalefishing.integration.MMOSkillTreeIntegration;
@@ -91,6 +92,7 @@ public final class FishCatchService {
                         .translation("server.cozytalefishing.catch.monster_success")
                         .param("fish", FishSpeciesDisplayNames.resolve(species))
                 );
+                FishingCatchEvent.dispatch(playerRefComponent, species, false);
             }
             return;
         }
@@ -109,6 +111,7 @@ public final class FishCatchService {
                         .translation("server.cozytalefishing.catch.trash_success")
                         .param("fish", FishSpeciesDisplayNames.resolve(species))
                 );
+                FishingCatchEvent.dispatch(playerRefComponent, species, false);
             }
             return;
         }
@@ -120,6 +123,7 @@ public final class FishCatchService {
                         .translation("server.cozytalefishing.catch.treasure_success")
                         .param("fish", FishSpeciesDisplayNames.resolve(species))
                 );
+                FishingCatchEvent.dispatch(playerRefComponent, species, false);
             }
             return;
         }
@@ -145,6 +149,7 @@ public final class FishCatchService {
                 sizeCm,
                 newSpecies
             );
+            FishingCatchEvent.dispatch(playerRefComponent, species, newSpecies);
         }
 
         com.hexvane.cozytalefishing.leaderboard.FishingLeaderboardService.invalidate();
@@ -204,6 +209,7 @@ public final class FishCatchService {
                     sizeCm,
                     false
                 );
+                FishingCatchEvent.dispatch(playerRefComponent, species, false);
                 playerRefComponent.sendMessage(
                     Message
                         .translation("server.cozytalefishing.catch.luck_bonus_fish")
