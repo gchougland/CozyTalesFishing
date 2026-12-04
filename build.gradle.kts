@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.hexvane"
-version = "1.5.3"
+version = "1.6.0"
 val javaVersion = 25
 
 repositories {
@@ -94,9 +94,20 @@ hytale {
     //
     // addAssetsDependency = true
 
-    // Uncomment to develop against the pre-release version of the game.
-    //
-    // updateChannel = "pre-release"
+    // Built against the 0.8 pre-release.
+    updateChannel = "pre-release"
+
+    // The 0.8 pre-release ships no HytaleServer.aot(.config), and the hytale-mod plugin's runServer setup needs one in
+    // serverDir or the whole configuration fails. Keep the real server jar and give runServer a stub folder with an
+    // empty AOT config until the pre-release ships one. (Same workaround as Aetherhaven.)
+    val realServerDir = serverDir.get().asFile
+    if (listOf("HytaleServer.aot.config", "HytaleServer.aot").none { realServerDir.resolve(it).exists() }) {
+        serverJar = realServerDir.resolve("HytaleServer.jar")
+        val stub = layout.buildDirectory.dir("aot-stub").get().asFile
+        stub.mkdirs()
+        stub.resolve("HytaleServer.aot.config").takeIf { !it.exists() }?.writeText("")
+        serverDir = stub
+    }
 }
 
 java {

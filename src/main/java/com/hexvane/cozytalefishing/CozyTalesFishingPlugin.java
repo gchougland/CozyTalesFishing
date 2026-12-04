@@ -4,7 +4,6 @@ import com.hexvane.cozytalefishing.aetherhaven.AetherhavenIntegration;
 import com.hexvane.cozytalefishing.integration.CozyTalesFishingIntegration;
 import com.hexvane.cozytalefishing.fishing.FishingBootstrap;
 import com.hexvane.cozytalefishing.fish.FishBootstrap;
-import com.hexvane.cozytalefishing.boat.BoatBootstrap;
 import com.hexvane.cozytalefishing.aquarium.AquariumBootstrap;
 import com.hexvane.cozytalefishing.bench.CoralRecipeGating;
 import com.hexvane.cozytalefishing.bench.FishingBenchBootstrap;
@@ -61,7 +60,6 @@ public final class CozyTalesFishingPlugin extends JavaPlugin {
 
         FishingBootstrap.register(this);
         FishBootstrap.register(this);
-        BoatBootstrap.register(this);
         AquariumBootstrap.register(this);
         FishingBenchBootstrap.register(this);
         AetherhavenIntegration.setup();

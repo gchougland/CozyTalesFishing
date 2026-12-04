@@ -13,7 +13,6 @@
  */
 package com.hexvane.cozytalefishing;
 
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.universe.Universe;
 
 import java.io.IOException;
@@ -58,7 +57,8 @@ public class HStats {
 
         logMetrics();
         addModToServer();
-        HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(this::logMetrics, 5, 5, TimeUnit.MINUTES);
+        // 0.8 removed the server's shared scheduler; plugins schedule through their own task registry.
+        CozyTalesFishingPlugin.get().getTaskRegistry().scheduleAtFixedRate(this::logMetrics, 5, 5, TimeUnit.MINUTES);
     }
 
     public HStats(String modUUID) {

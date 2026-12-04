@@ -13,7 +13,6 @@ Watch for fish shadows in the water, cast your line, and reel in the catch. Expl
 - **Fishing Bench** for crafting rods, bobbers, aquariums, and other gear. Upgrade the bench to unlock more recipes.
 - **Fish Processor** to turn catches into raw fish meat and scales used for crafting.
 - **Aquariums** in small, medium, and grand sizes. Place fish and decorations inside to show off your collection.
-- **Fishing boat** for reaching open water.
 - **Trash and treasure** while fishing, including sunken chests and messages in bottles that can hint at new species.
 
 ## Getting started
@@ -81,10 +80,6 @@ A spot disappears when its supply is caught or lost, after ten minutes, when its
 For frequent test spawns, set `SpecialSpotSpawnChance` to `1.0` and `SpecialSpotCheckIntervalSeconds` to `5.0`. This attempts a spot every five seconds when there is suitable water and no nearby active spot. Use `/cozyfish reloadconfig` or restart the server to apply changes. The normal defaults remain 0.12 and 30 seconds.
 
 Candidates are 12–40 blocks from a player, require a water patch at least two blocks deep, and stay at least 64 blocks from other spots. At most eight spots can be active per world. Client playtesting should check sparkle visibility, catching the final fish, leaving/revisiting a spot, two players fishing together, and expiry during a fight.
-
-### Boat hull clearance
-
-The boat uses mod-scoped variants of the game's boat model. The mounted hull is raised 27 model units at scale 2, with a 1.5 block mount anchor. The parked hull retains its two model unit clearance adjustment. The mounted floor now sits 0.1875 blocks higher relative to the rider than the earlier 16 unit hull with its 1.0 block anchor. This follows the raised-model approach found in Boats 2.0.2; no water blocks are removed. Riding, turning, parking, and dismounting need a client visual check because server builds cannot validate water rendering or rider alignment.
 
 ## License
 

@@ -320,16 +320,6 @@ public final class FishingModConfig {
                 a -> (double) a.bobberDecoratedSpinnerVisionMultiplier
             )
             .add()
-            .append(
-                new KeyedCodec<>("BoatSpeedMultiplier", Codec.DOUBLE),
-                (a, v) -> a.boatSpeedMultiplier = v.floatValue(),
-                a -> (double) a.boatSpeedMultiplier
-            )
-            .add()
-            .append(new KeyedCodec<>("BoatPlacementMinWaterDepth", Codec.INTEGER), (a, v) -> a.boatPlacementMinWaterDepth = v, a -> a.boatPlacementMinWaterDepth)
-            .add()
-            .append(new KeyedCodec<>("BoatBreakHitsRequired", Codec.INTEGER), (a, v) -> a.boatBreakHitsRequired = v, a -> a.boatBreakHitsRequired)
-            .add()
             .append(new KeyedCodec<>("EnableCoralRecipes", Codec.BOOLEAN), (a, v) -> a.enableCoralRecipes = v, a -> a.enableCoralRecipes)
             .add()
             .append(
@@ -444,9 +434,6 @@ public final class FishingModConfig {
     private float bobberTrapReelSpeedMultiplier = 1.35f;
     private float bobberSpinnerVisionMultiplier = 1.25f;
     private float bobberDecoratedSpinnerVisionMultiplier = 1.5f;
-    private float boatSpeedMultiplier = 3.0f;
-    private int boatPlacementMinWaterDepth = 1;
-    private int boatBreakHitsRequired = 3;
     private boolean enableCoralRecipes = true;
     /** Each 1% MMO Fishing Luck adds this much absolute treasure shadow chance (e.g. 0.001 → +1% at 10 luck). */
     private float mmoLuckTreasureChancePerLuckPercent = 0.001f;
@@ -696,18 +683,6 @@ public final class FishingModConfig {
 
     public float getBobberDecoratedSpinnerVisionMultiplier() {
         return bobberDecoratedSpinnerVisionMultiplier;
-    }
-
-    public float getBoatSpeedMultiplier() {
-        return boatSpeedMultiplier;
-    }
-
-    public int getBoatPlacementMinWaterDepth() {
-        return boatPlacementMinWaterDepth;
-    }
-
-    public int getBoatBreakHitsRequired() {
-        return boatBreakHitsRequired;
     }
 
     public boolean isEnableCoralRecipes() {

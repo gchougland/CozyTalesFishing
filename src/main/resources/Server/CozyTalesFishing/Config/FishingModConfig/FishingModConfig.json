@@ -31,7 +31,6 @@
   "FloodFillMaxRadius": 16,
   "EnableSpawnDiagnostics": false,
   "EnableSpawnRegions": true,
-  "BoatSpeedMultiplier": 3.0,
   "EnableCoralRecipes": true,
   "SpawnPreferredMissWeightMultiplier": 0.35,
   "SpawnPreferredMatchWeightMultiplier": 1.25,

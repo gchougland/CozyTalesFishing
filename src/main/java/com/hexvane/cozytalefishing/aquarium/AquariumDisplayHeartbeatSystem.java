@@ -9,7 +9,6 @@ import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.reference.PersistentRef;
 import com.hypixel.hytale.server.core.modules.block.BlockModule;
@@ -99,9 +98,6 @@ public final class AquariumDisplayHeartbeatSystem extends EntityTickingSystem<Ch
      * If the chunk is unloaded, assume live so we do not scrub during normal unload.
      */
     private static boolean isLiveAquariumBlock(@Nonnull World world, @Nonnull Vector3i origin) {
-        if (origin.y < ChunkUtil.MIN_Y) {
-            return false;
-        }
         if (!ChunkSectionBlockUtil.isChunkInMemory(world, origin.x, origin.z)) {
             return true;
         }

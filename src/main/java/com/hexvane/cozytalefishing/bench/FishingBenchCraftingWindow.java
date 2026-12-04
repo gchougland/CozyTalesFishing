@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.hypixel.hytale.builtin.crafting.component.BenchBlock;
 import com.hypixel.hytale.builtin.crafting.window.SimpleCraftingWindow;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -13,6 +14,7 @@ import javax.annotation.Nonnull;
 /** Simple crafting window that applies {@link FishingBenchRecipeOrder} to each category. */
 public final class FishingBenchCraftingWindow extends SimpleCraftingWindow {
     public FishingBenchCraftingWindow(
+        @Nonnull ChunkGrid chunkGrid,
         int x,
         int y,
         int z,
@@ -20,7 +22,7 @@ public final class FishingBenchCraftingWindow extends SimpleCraftingWindow {
         @Nonnull BlockType blockType,
         @Nonnull BenchBlock benchBlock
     ) {
-        super(x, y, z, rotationIndex, blockType, benchBlock);
+        super(chunkGrid, x, y, z, rotationIndex, blockType, benchBlock);
         sortCategoryRecipes();
     }
 

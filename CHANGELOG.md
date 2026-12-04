@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.6.0] - 12/4/2026
+
+### Changed
+
+- **Hytale 0.8** Updated for the Hytale 0.8 pre-release. This version needs 0.8 and no longer runs on 0.7.
+
+### Removed
+
+- **Fishing Boat** The Fishing Boat and its recipe are gone now that the game has its own boat. Boats and boat items already in a world won't carry over to this version.
+
 ## [1.5.3] - 12/3/2026
 
 ### Added

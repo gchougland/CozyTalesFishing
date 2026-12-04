@@ -24,6 +24,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.cli
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInteraction;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
@@ -44,9 +45,15 @@ public final class AquariumUseInteraction extends SimpleBlockInteraction {
         @Nonnull InteractionType type,
         @Nonnull InteractionContext context,
         @Nullable ItemStack itemInHand,
+        @Nonnull ChunkGrid chunkGrid,
         @Nonnull Vector3i targetBlock,
         @Nonnull CooldownHandler cooldownHandler
     ) {
+        // Block lookups here read the world's own chunks, so a block on a moving block grid is refused, as vanilla beds do.
+        if (!chunkGrid.isMainChunkGrid()) {
+            context.getState().state = InteractionState.Failed;
+            return;
+        }
         Vector3i origin = AquariumBlockHelper.resolveOriginBlock(world, targetBlock);
         AquariumSize aquariumSize = AquariumBlockHelper.aquariumSizeAt(world, origin);
         if (aquariumSize == null) {
@@ -357,6 +364,7 @@ public final class AquariumUseInteraction extends SimpleBlockInteraction {
         @Nonnull InteractionContext context,
         @Nullable ItemStack itemInHand,
         @Nonnull World world,
+        @Nonnull ChunkGrid chunkGrid,
         @Nonnull Vector3i targetBlock
     ) {}
 }

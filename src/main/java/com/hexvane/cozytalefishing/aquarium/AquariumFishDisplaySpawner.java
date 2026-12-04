@@ -70,6 +70,7 @@ public final class AquariumFishDisplaySpawner {
                     model.getLight(),
                     model.getParticles(),
                     model.getTrails(),
+                    model.getBlockCollisionEffects(),
                     model.getPhysicsValues(),
                     model.getDetailBoxes(),
                     model.getPhobia(),
