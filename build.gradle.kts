@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.hexvane"
-version = "1.5.2"
+version = "1.5.3"
 val javaVersion = 25
 
 repositories {
@@ -272,3 +272,5 @@ afterEvaluate {
     }
     logger.lifecycle("Task 'runServerNoSync' registered (no post-exit asset sync).")
 }
+
+apply(from = "gradle/curseforge.gradle.kts")
