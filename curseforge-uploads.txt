@@ -2,3 +2,4 @@
 # 1.5.2 was uploaded by hand before this task existed.
 1.5.2	manual	2026-11-09	-	release
 1.5.3	10020071	2026-12-03T20:23:40.915331700Z	0.7	release
+1.6.0	10197619	2026-12-10T18:13:23.931865300Z	0.8	release
