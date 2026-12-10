@@ -4,7 +4,7 @@
 
 ### Changed
 
-- **Hytale 0.8** Updated for the Hytale 0.8 pre-release. This version needs 0.8 and no longer runs on 0.7.
+- **Hytale 0.8** Updated for Hytale 0.8. This version needs 0.8 and no longer runs on 0.7.
 
 ### Removed
 

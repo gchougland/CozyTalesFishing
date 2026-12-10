@@ -94,12 +94,13 @@ hytale {
     //
     // addAssetsDependency = true
 
-    // Built against the 0.8 pre-release.
-    updateChannel = "pre-release"
+    // Uncomment to develop against the pre-release version of the game.
+    //
+    // updateChannel = "pre-release"
 
-    // The 0.8 pre-release ships no HytaleServer.aot(.config), and the hytale-mod plugin's runServer setup needs one in
-    // serverDir or the whole configuration fails. Keep the real server jar and give runServer a stub folder with an
-    // empty AOT config until the pre-release ships one. (Same workaround as Aetherhaven.)
+    // Hytale 0.8 ships no HytaleServer.aot(.config), and the hytale-mod plugin's runServer setup needs one in serverDir
+    // or the whole configuration fails. Keep the real server jar and give runServer a stub folder with an empty AOT
+    // config until the game ships one again. (Same workaround as Aetherhaven.)
     val realServerDir = serverDir.get().asFile
     if (listOf("HytaleServer.aot.config", "HytaleServer.aot").none { realServerDir.resolve(it).exists() }) {
         serverJar = realServerDir.resolve("HytaleServer.jar")
