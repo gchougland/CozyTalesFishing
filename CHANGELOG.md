@@ -5,6 +5,7 @@
 ### Changed
 
 - **Hytale 0.8** Updated for Hytale 0.8. This version needs 0.8 and no longer runs on 0.7.
+- **Creative tab icon** The creative tab has a new icon in the style of the game's own tabs, gold while the tab is open.
 
 ### Removed
 
